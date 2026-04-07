@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save the Date</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #faf7f5;
+      color: #333;
+      text-align: center;
+    }section {
+  padding: 60px 20px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486');
+  background-size: cover;
+  color: white;
+}
+
+.names {
+  font-size: 3em;
+  margin: 10px 0;
+}
+
+.countdown {
+  font-size: 1.5em;
+  margin-top: 20px;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  margin: 20px auto;
+  max-width: 400px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.button {
+  display: inline-block;
+  padding: 15px 25px;
+  background: #b76e79;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  margin-top: 20px;
+}
+
+  </style>
+</head>
+<body>  <!-- PORTADA -->  <section class="hero">
+    <h1>¡Nos Casamos!</h1>
+    <div class="names">TU NOMBRE & SU NOMBRE</div>
+    <div>15 de Noviembre de 2026</div>
+    <div class="countdown" id="countdown"></div>
+  </section>  <!-- CEREMONIA -->  <section>
+    <h2>Ceremonia</h2>
+    <div class="card">
+      <p>18:00 hs</p>
+      <p>Nombre del lugar</p>
+      <p>Dirección</p>
+    </div>
+  </section>  <!-- FIESTA -->  <section>
+    <h2>Fiesta</h2>
+    <div class="card">
+      <p>20:00 hs</p>
+      <p>Salón de eventos</p>
+    </div>
+  </section>  <!-- MAPA -->  <section>
+    <h2>Ubicación</h2>
+    <iframe src="https://maps.google.com/maps?q=Asuncion&t=&z=13&ie=UTF8&iwloc=&output=embed" width="90%" height="300" style="border:0;border-radius:20px;"></iframe>
+  </section>  <!-- RSVP -->  <section>
+    <h2>Confirmar asistencia</h2>
+    <a class="button" href="https://wa.me/595XXXXXXXXX?text=Confirmo%20mi%20asistencia">Confirmar por WhatsApp</a>
+  </section>  <!-- SCRIPT CUENTA REGRESIVA -->  <script>
+    const countdown = document.getElementById('countdown');
+    const weddingDate = new Date('Nov 15, 2026 18:00:00').getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((distance / (1000 * 60)) % 60);
+
+      countdown.innerHTML = days + " días " + hours + " hs " + minutes + " min";
+    }, 1000);
+  </script></body>
+</html>
